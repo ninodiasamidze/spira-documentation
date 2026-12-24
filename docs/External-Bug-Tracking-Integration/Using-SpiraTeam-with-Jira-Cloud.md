@@ -33,6 +33,13 @@ Teams can work seamlessly using both Spira and Jira Cloud, using Inflectra's Jir
 
 !!! info "Synchronization Note"
      
+     **Before You Start: Licensing & Risks**
+
+     - **Licensing & Deployment:** Cloud DataSync (for *Spira Cloud <-> Jira Cloud*) runs in Inflectra Cloud and requires a **Data Sync Engine** license (typically one per connected Jira instance; contact `sales@inflectra.com` to confirm your allocation). See **[Setting up Data Synchronization](../Setting-up-Data-Synchronization/)** for more details.
+     - **Key risks:** Setup requires Spira and Jira admin coordination. High-volume syncs can hit Jira API rate limits, and Jira-side errors (permissions, required fields, workflow rules) only appear in the **Data Sync Event Log** — not in the browser.
+
+     **Sync Behavior & Limitations**
+     
      - The **Default** sync mode is the best for when the dev team uses Jira, and the QA team uses Spira. Devs in Jira create and manage requirements/user stories, so these sync one-way to Spira. Spira users can see incidents created in Jira, but bugs reported by QA can be seen in Jira. After bug creation, Jira users are in charge of updates, which sync back to Spira.
      
      - The **Bidirectional** sync mode is similar to default, except that incidents fully sync both ways - for new incidents/issues, and their updates. 
@@ -49,9 +56,16 @@ Teams can work seamlessly using both Spira and Jira Cloud, using Inflectra's Jir
      
      - Spira artifact tags sync as Jira labels and vice-versa, in the way supported by the sync mode
      
-     - Attachments are created in the other system when new artifacts/issues are created or existing ones are updated. Optionally, you can turn off the sync of attachments between the systems by adding an extra parameter to the field Sync Mode.
+     - **Attachments":
+
+         - Attachments are created in the other system when new artifacts/issues are created or existing ones are updated.
+         - Attachment syncing is **add-only** and matches files by **file name**:
+         - Editing an existing file (Spira -> Jira): Updates are not pushed to Jira (Jira does not allow overwriting attachments in place). Upload with a **new file name** (e.g., `spec-v2.docx`) as a workaround.
+         - Adding new files later (Spira -> Jira): Attaching a file alone does not trigger a sync. New files sync in **Bidirectional** or **Complete** modes after you make a minor edit to the artifact itself.
+         - Reverse direction (Jira -> Spira): Newly attached files in Jira sync to Spira automatically.
+         - Optionally, you can turn off attachment syncing by adding an extra parameter to the **Sync Mode** field.
      
-     - If you are syncing Requirements, you can optionally sync the Epic/Story hierarchy from Jira to Spira Requirements and vice-versa. 
+ - If you are syncing Requirements, you can optionally sync the Epic/Story hierarchy from Jira to Spira Requirements and vice-versa. 
      
      - If you have two separated Jira instances to sync from/to, please follow [these instructions](../HowTo-Guides/Integrations-Troubleshoot.md/#how-to-set-up-a-second-datasync-plugin-of-the-same-external-service) to set up a second DataSync plugin without data duplication
 
